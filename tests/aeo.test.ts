@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { GET as getRobots } from "@/app/robots.txt/route";
-import { getCalculatorCanonical, OFFICIAL_CALCULATOR_URL } from "@/lib/aeo/canonical";
+import { getCalculatorCanonical, getPageCanonical, OFFICIAL_CALCULATOR_URL } from "@/lib/aeo/canonical";
 import { AEO_FAQS } from "@/lib/aeo/faq";
 import { isAeoV1Enabled } from "@/lib/aeo/flag";
 import { CALCULATOR_TITLE } from "@/lib/aeo/metadata";
@@ -30,6 +30,30 @@ test("루트 TWA 배포만 정식 주소를 canonical로 쓴다", () => {
   assert.equal(getCalculatorCanonical({ siteUrl: undefined, basePath: undefined, aeoEnabled: true }), OFFICIAL_CALCULATOR_URL);
   assert.equal(getCalculatorCanonical({ siteUrl: "https://retools.kr/tool/realty", basePath: undefined, aeoEnabled: true }), undefined);
   assert.equal(getCalculatorCanonical({ siteUrl: undefined, basePath: "/calc", aeoEnabled: true }), undefined);
+});
+
+test("개별 페이지 canonical은 정식 사이트의 AEO on일 때만 페이지 주소를 쓴다", () => {
+  assert.equal(
+    getPageCanonical({
+      siteUrl: "https://retools.kr/tool/realty",
+      basePath: "/tool/realty",
+      path: "/privacy",
+      aeoEnabled: true,
+    }),
+    "https://retools.kr/tool/realty/privacy",
+  );
+  assert.equal(
+    getPageCanonical({
+      siteUrl: "https://retools.kr/tool/realty/",
+      basePath: "/tool/realty",
+      path: "/terms",
+      aeoEnabled: true,
+    }),
+    "https://retools.kr/tool/realty/terms",
+  );
+  assert.equal(getPageCanonical({ siteUrl: "https://retools.kr/tool/realty", path: "/privacy", aeoEnabled: false }), undefined);
+  assert.equal(getPageCanonical({ path: "/privacy", aeoEnabled: true }), undefined);
+  assert.equal(getPageCanonical({ basePath: "/tool/realty", path: "/terms", aeoEnabled: true }), undefined);
 });
 
 test("AEO on일 때 robots는 Sitemap 없이 전체 경로를 허용한다", async () => {

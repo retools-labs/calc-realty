@@ -30,3 +30,18 @@ export function getRatesCanonical({
   if (basePath) return undefined;
   return OFFICIAL_RATES_URL;
 }
+
+export function getPageCanonical({
+  siteUrl,
+  basePath,
+  path,
+  aeoEnabled = isAeoV1Enabled(),
+}: {
+  siteUrl?: string;
+  basePath?: string;
+  path: string;
+  aeoEnabled?: boolean;
+}): string | undefined {
+  if (!aeoEnabled || !siteUrl) return undefined;
+  return `${siteUrl.replace(/\/$/, "")}${path}`;
+}
