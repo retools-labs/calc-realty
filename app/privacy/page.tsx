@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { BASE_PATH } from "@/lib/basePath";
+import { getPageCanonical } from "@/lib/aeo/canonical";
 import { RETOOLS_INFO } from "@/lib/retoolsInfo";
+
+const canonical = getPageCanonical({
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+  basePath: BASE_PATH,
+  path: "/privacy",
+});
 
 // ============================================================
 // [2026-09-05 R-20] 복비 계산기 전용 개인정보처리방침.
@@ -24,6 +32,7 @@ export const metadata: Metadata = {
   title: "개인정보처리방침 | 복비 계산기",
   description:
     "복비 계산기(리툴스)는 이용자의 개인정보를 수집하지 않습니다. 수집 항목, 계산 값의 처리, 문의처를 안내합니다.",
+  ...(canonical ? { alternates: { canonical } } : {}),
 };
 
 /** 방침이 실제로 시행된 날. 문구를 고칠 때 이 값도 함께 고친다. */

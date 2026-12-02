@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { BASE_PATH } from "@/lib/basePath";
+import { getPageCanonical } from "@/lib/aeo/canonical";
 import { RETOOLS_INFO } from "@/lib/retoolsInfo";
+
+const canonical = getPageCanonical({
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+  basePath: BASE_PATH,
+  path: "/terms",
+});
 
 // ============================================================
 // [2026-09-06 S-10] 복비 계산기 전용 이용약관.
@@ -28,6 +36,7 @@ export const metadata: Metadata = {
   title: "이용약관 | 복비 계산기",
   description:
     "복비 계산기(리툴스)의 이용약관입니다. 계산 결과는 참고용이며 확정된 세액이나 중개보수액이 아닙니다.",
+  ...(canonical ? { alternates: { canonical } } : {}),
 };
 
 /** 약관이 실제로 시행된 날. 문구를 고칠 때 이 값도 함께 고친다. */
