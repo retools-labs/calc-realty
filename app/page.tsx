@@ -11,7 +11,7 @@ const canonical = getCalculatorCanonical({
 
 export const metadata: Metadata = {
   ...(canonical ? { alternates: { canonical } } : {}),
-  openGraph: { title: CALCULATOR_TITLE, ...OPEN_GRAPH_SHARED },
+  openGraph: { title: CALCULATOR_TITLE, url: "https://retools.kr/tool/realty", ...OPEN_GRAPH_SHARED },
   twitter: TWITTER_SHARED,
 };
 

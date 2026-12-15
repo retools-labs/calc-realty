@@ -7,7 +7,6 @@ export const OG_IMAGE_URL = "https://retools.kr/tool/realty/og-image.png";
 export const OG_IMAGE_ALT = "부동산 계산기 — 중개수수료(복비)·취득세·잔금 일할 계산";
 export const OPEN_GRAPH_SHARED = {
   description: CALCULATOR_DESCRIPTION,
-  url: "https://retools.kr/tool/realty",
   type: "website" as const,
   siteName: "retools.kr",
   locale: "ko_KR",

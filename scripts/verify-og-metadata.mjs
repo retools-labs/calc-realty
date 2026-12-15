@@ -6,9 +6,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const route = "/tool/realty/";
 const expectedImage = "https://retools.kr/tool/realty/og-image.png";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const route = basePath ? `${basePath.replace(/\/$/, "")}/` : "/";
+const ratesRoute = `${basePath ? basePath.replace(/\/$/, "") : ""}/rates/`;
+const termsRoute = `${basePath ? basePath.replace(/\/$/, "") : ""}/terms/`;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -80,17 +82,17 @@ function startStaticServer(port) {
   return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve(server)));
 }
 
-async function waitForHtml(baseUrl) {
+async function waitForHtml(baseUrl, routeToWaitFor) {
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
-      const response = await fetch(new URL(route, baseUrl));
+      const response = await fetch(new URL(routeToWaitFor, baseUrl));
       if (response.ok) return response;
     } catch {
       // The server may still be starting.
     }
     await sleep(250);
   }
-  throw new Error("Timed out waiting for " + route);
+  throw new Error("Timed out waiting for " + routeToWaitFor);
 }
 
 function metadataValues(html) {
@@ -132,12 +134,13 @@ try {
     baseUrl = "http://127.0.0.1:" + port;
   }
 
-  const html = await (await waitForHtml(baseUrl)).text();
+  const html = await (await waitForHtml(baseUrl, route)).text();
   const values = metadataValues(html);
   const required = [
     ["og:image", expectedImage],
     ["og:image:width", "1200"],
     ["og:image:height", "630"],
+    ["og:url", "https://retools.kr/tool/realty"],
     ["og:title", values["og:title"]],
     ["og:description", values["og:description"]],
     ["twitter:card", "summary_large_image"],
@@ -152,10 +155,23 @@ try {
   if (imageUrl.protocol !== "https:" || imageUrl.href !== expectedImage) {
     throw new Error("og:image is not the expected absolute URL: " + values["og:image"]);
   }
-  const localImageUrl = new URL(imageUrl.pathname, baseUrl);
+  const localImagePath = `${basePath ? basePath.replace(/\/$/, "") : ""}/og-image.png`;
+  const localImageUrl = new URL(localImagePath, baseUrl);
   const imageResponse = await fetch(localImageUrl);
   if (imageResponse.status !== 200) {
     throw new Error("Built image returned HTTP " + imageResponse.status + ": " + localImageUrl.pathname);
+  }
+
+  const ratesHtml = await (await waitForHtml(baseUrl, ratesRoute)).text();
+  const ratesValues = metadataValues(ratesHtml);
+  if (ratesValues["og:image"] !== expectedImage) {
+    throw new Error("Rates page is missing the expected og:image: " + (ratesValues["og:image"] ?? "<missing>"));
+  }
+
+  const termsHtml = await (await waitForHtml(baseUrl, termsRoute)).text();
+  const termsValues = metadataValues(termsHtml);
+  if (termsValues["og:url"] === "https://retools.kr/tool/realty") {
+    throw new Error("Terms page must not use the home og:url");
   }
 
   console.log(JSON.stringify({
@@ -168,6 +184,8 @@ try {
     "twitter:card": values["twitter:card"],
     "twitter:image": values["twitter:image"],
     "built-image": { url: localImageUrl.href, status: imageResponse.status },
+    "rates-og:image": ratesValues["og:image"] ?? null,
+    "terms-og:url": termsValues["og:url"] ?? null,
   }, null, 2));
 } finally {
   nextProcess?.kill();
