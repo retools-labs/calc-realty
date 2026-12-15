@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">부동산 계산기</title>
+  <desc id="description">중개수수료(복비)·취득세·잔금 일할 계산</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="100" y="160" width="8" height="210" fill="#d56828"/>
+  <text x="140" y="270" fill="#16252e" font-family="Pretendard, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-2">부동산 계산기</text>
+  <text x="140" y="365" fill="#5b6785" font-family="Pretendard, Arial, sans-serif" font-size="31" font-weight="400" letter-spacing="-0.5">중개수수료(복비)·취득세·잔금 일할 계산</text>
+  <text x="1100" y="550" text-anchor="end" fill="#16252e" font-family="Pretendard, Arial, sans-serif" font-size="22" font-weight="700">retools.kr</text>
+</svg>
