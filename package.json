@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "verify:og": "node scripts/verify-og-metadata.mjs",
     "check:info": "tsx scripts/check-retools-info.ts",
     "verify:calc": "tsx scripts/verify-calc.mjs",
     "verify:calc2": "tsx scripts/verify-calc2.mjs",

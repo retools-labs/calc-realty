@@ -5,7 +5,12 @@ import Footer from "@/components/Footer";
 import ChannelTalk from "@/components/ChannelTalk";
 import Analytics from "@/components/Analytics";
 import { BASE_PATH } from "@/lib/basePath";
-import { CALCULATOR_TITLE } from "@/lib/aeo/metadata";
+import {
+  CALCULATOR_DESCRIPTION,
+  CALCULATOR_TITLE,
+  OPEN_GRAPH_SHARED,
+  TWITTER_SHARED,
+} from "@/lib/aeo/metadata";
 
 // [10/5] 정식 주소(retools.kr/tool/realty)로 서빙되는 배포에만 NEXT_PUBLIC_SITE_URL 을 둔다 → canonical·사이트맵이 그 주소를 가리킨다.
 // 앱(TWA)이 무는 루트 배포(calc-realty.vercel.app)에는 값이 없어 지금과 똑같다.
@@ -16,8 +21,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(`${SITE_URL}/`), alternates: { canonical: SITE_URL } } : {}),
   title: CALCULATOR_TITLE,
-  description:
-    "매매·전세·월세 부동산 중개보수(복비)를 법정 상한요율 기준으로 바로 계산해보세요. 일반과세/간이과세 부가세까지 한번에.",
+  description: CALCULATOR_DESCRIPTION,
+  openGraph: { title: CALCULATOR_TITLE, ...OPEN_GRAPH_SHARED },
+  twitter: TWITTER_SHARED,
   manifest: `${BASE_PATH}/manifest.json`,
   icons: {
     icon: [

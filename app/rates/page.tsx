@@ -14,16 +14,18 @@ import {
   RATE_TABLE_SOURCES,
   getRatesStructuredDataJson,
 } from "@/lib/aeo/rates";
+import { OPEN_GRAPH_SHARED } from "@/lib/aeo/metadata";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
 const canonical = getRatesCanonical({ siteUrl: SITE_URL, basePath: BASE_PATH });
 const title = "부동산 중개보수(복비) 상한요율표 | 서울특별시 조례 기준";
+const description = "서울특별시 조례 기준으로 부동산 중개보수의 거래금액 구간, 상한요율, 한도액을 정리한 표입니다.";
 
 export const metadata: Metadata = {
   title,
-  description: "서울특별시 조례 기준으로 부동산 중개보수의 거래금액 구간, 상한요율, 한도액을 정리한 표입니다.",
+  description,
   alternates: { canonical },
-  openGraph: { title, url: canonical },
+  openGraph: { ...OPEN_GRAPH_SHARED, description, title, url: canonical },
 };
 
 function HouseRateTable({
