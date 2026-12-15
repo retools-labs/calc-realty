@@ -167,6 +167,7 @@ try {
   if (ratesValues["og:image"] !== expectedImage) {
     throw new Error("Rates page is missing the expected og:image: " + (ratesValues["og:image"] ?? "<missing>"));
   }
+  if (ratesValues["og:description"] !== ratesValues.description) throw new Error("Rates page og:description must match description");
 
   const termsHtml = await (await waitForHtml(baseUrl, termsRoute)).text();
   const termsValues = metadataValues(termsHtml);
